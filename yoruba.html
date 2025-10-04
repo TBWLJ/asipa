@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="yo">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Asipa — Imọ-ẹrọ fun Idagbasoke (Awọn Àkànsí)</title>
+
+  <style>
+    /* Reset & base */
+    :root {
+      --bg: #0f1724;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent-1: #0ea5a4;
+      --accent-2: #0b5cff;
+      --glass: rgba(255,255,255,0.06);
+      --glass-2: rgba(255,255,255,0.04);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #071021 0%, #071a2b 60%);
+      color: #ecfeff;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.45;
+      padding: 32px;
+      opacity: 0;
+      animation: fadeIn 1s ease-in forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* Container */
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Header / Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+    .brand {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: white;
+      box-shadow: 0 6px 20px rgba(11,92,255,0.16);
+      flex-shrink: 0;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.2px;
+    }
+    .hero p.lead {
+      margin: 6px 0 0;
+      color: #cdeaf6;
+      font-size: 14px;
+      max-width: 780px;
+    }
+
+    /* CTA */
+    .cta {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
+      color: var(--card);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 30px rgba(11,92,255,0.12);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 40px rgba(11,92,255,0.18);
+    }
+
+    /* Grid of cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 18px;
+    }
+
+    @media (min-width: 700px) {
+      .hero { grid-template-columns: 1fr auto; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1040px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid var(--glass);
+      backdrop-filter: blur(6px);
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 22px 40px rgba(2,6,23,0.6);
+      border-color: rgba(255,255,255,0.08);
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      color: #d0f1ee;
+      letter-spacing: 0.6px;
+    }
+    .title {
+      font-size: 18px;
+      margin: 10px 0 6px;
+    }
+    .desc {
+      color: #cdeaf6;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .points {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .point {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .dot {
+      min-width: 10px;
+      min-height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
+      box-shadow: 0 6px 16px rgba(11,92,255,0.12);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .point b {
+      display: block;
+      font-weight: 700;
+      color: #fff;
+      font-size: 14px;
+    }
+    .point small {
+      display: block;
+      color: #cfeef9;
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 28px;
+      color: #cdeaf6;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Subtle floating background ornament */
+    .orb {
+      position: fixed;
+      right: -120px;
+      bottom: -120px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(11,92,255,0.12), rgba(14,165,164,0.06) 40%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Tiny attention animation for titles */
+    .title span.spark {
+      display: inline-block;
+      animation: pop 1.8s infinite;
+    }
+    @keyframes pop {
+      0% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.02); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    /* Contact section specific styles */
+    .contact-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid var(--glass);
+      backdrop-filter: blur(6px);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s;
+    }
+    .contact-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 22px 40px rgba(2,6,23,0.6);
+      border-color: rgba(255,255,255,0.08);
+    }
+    .contact-card .desc a {
+      color: #ecfeff;
+      text-decoration: underline;
+      transition: color 0.2s ease;
+    }
+    .contact-card .desc a:hover {
+      color: var(--accent-1);
+    }
+  </style>
+</head>
+<body>
+  <div class="orb" aria-hidden="true"></div>
+
+  <div class="wrap" role="main">
+    <header class="hero" aria-label="Awọn Àkànsí Imọ-ẹrọ Asipa">
+      <div>
+        <div class="brand">
+          <div class="logo">A</div>
+          <div>
+            <h1>Asipa - Idagbasoke Ipilẹ</h1>
+            <p class="lead">Awọn ojutu idaniloju, alagbero, ati idasile iṣẹ fun ogbin, ilera, ẹkọ ati awọn iṣowo agbegbe.</p>
+          </div>
+        </div>
+
+        <div class="cta" style="margin-top:14px;">
+          <a class="btn" href="#highlights">Ṣawari Awọn Àkànsí →</a>
+          <a class="btn" href="#roadmap" style="background:transparent;border:1px solid rgba(255,255,255,0.06);">Wo Ilana-Ilẹ</a>
+          <a class="btn" href="#contact" style="background:transparent;border:1px solid rgba(255,255,255,0.06);">Darapọ</a>
+        </div>
+      </div>
+
+      <nav style="text-align:right;">
+        <small style="color:#cfeef9">Ti a ṣeto nipasẹ <strong>Ọkan Rẹ</strong></small>
+      </nav>
+    </header>
+
+    <section id="highlights" class="grid" aria-label="Awọn Àkànsí Pataki">
+      <!-- CARD: Agriculture -->
+      <article class="card" role="article" aria-labelledby="agri-title">
+        <div>
+          <div class="kicker">Ogbin • Epo Ọpẹ</div>
+          <h3 id="agri-title" class="title">Ogbin Idaniloju <span class="spark">⚡</span></h3>
+          <p class="desc">Lo awọn drones, awọn sensọ ilẹ ati AI lati mu ikore pọ si, dinku idiyele ati mu owo-wiwọle pọ si fun agbẹ kọọkan.</p>
+        </div>
+
+        <div class="points" aria-hidden="false">
+          <div class="point">
+            <div class="dot" aria-hidden="true"></div>
+            <div>
+              <b>Awọn aaye idaniloju, ikore nla</b>
+              <small>+40% ikore pẹlu awọn ipinfunni idaniloju & awọn itaniji kokoro.</small>
+            </div>
+          </div>
+
+          <div class="point">
+            <div class="dot" aria-hidden="true"></div>
+            <div>
+              <b>Tita taara si ọja</b>
+              <small>Awọn agbẹ tita nipasẹ ọja oni-nọmba—ko si agbedemeji.</small>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD: Tech Hub -->
+      <article class="card" role="article" aria-labelledby="hub-title">
+        <div>
+          <div class="kicker">Ọdọ • Imọ-ẹrọ</div>
+          <h3 id="hub-title" class="title">Ile-iṣẹ Imọ-ẹrọ Asipa — Ikẹkọ & Idagbasoke</h3>
+          <p class="desc">Ile-iṣẹ ti o ni itara fun koodu, imọ-ẹrọ oorun, IoT, ati freelancing ti o yi awọn akẹkọ pada si awọn oluwowo.</p>
+        </div>
+
+        <div class="points">
+          <div class="point">
+            <div class="dot"></div>
+            <div>
+              <b>Awọn ile-iṣẹ iṣẹ-ṣiṣe ni kiakia</b>
+              <small>Awọn ikẹkọ 3–6 oṣu: idagbasoke wẹẹbu, data, AI ibẹrẹ.</small>
+            </div>
+          </div>
+          <div class="point">
+            <div class="dot"></div>
+            <div>
+              <b>Awọn ọna iṣẹ latọna</b>
+              <small>So awọn ọdọ pọ mọ awọn iṣẹ freelancing & iṣẹ latọna agbaye.</small>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD: Telemedicine -->
+      <article class="card" role="article" aria-labelledby="health-title">
+        <div>
+          <div class="kicker">Ilera • Wiwọle</div>
+          <h3 id="health-title" class="title">Awọn Kiosks Telemedicine — Itọju Nibikibi</h3>
+          <p class="desc">Awọn kiosks agbegbe pẹlu awọn dokita foju, awọn igbasilẹ oni-nọmba ati AI triage lati dinku akoko irin-ajo ati idaduro.</p>
+        </div>
+
+        <div class="points">
+          <div class="point">
+            <div class="dot"></div>
+            <div>
+              <b>Awọn ijiroro ni kiakia</b>
+              <small>Ayẹwo latọna & awọn itọkasi—awọn wakati dipo awọn ọjọ.</small>
+            </div>
+          </div>
+          <div class="point">
+            <div class="dot"></div>
+            <div>
+              <b>Awọn iṣẹ agbegbe</b>
+              <small>Awọn ipa atilẹyin ilera fun awọn oṣiṣẹ ọdọ ti a kọ.</small>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD: Fintech -->
+      <article class="card" role="article" aria-labelledby="fin-title">
+        <div>
+          <div class="kicker">Owo • Iṣowo</div>
+          <h3 id="fin-title" class="title">Banki Kekere & Sisan Alagbeka</h3>
+          <p class="desc">Banki oni-nọmba agbegbe, awọn apamọwọ alagbeka & awọn aṣoju POS lati ṣii awọn ifowopamọ, awọn awin ati awọn sisan ni kiakia.</p>
+        </div>
+
+        <div class="points">
+          <div class="point">
+            <div class="dot"></div>
+            <div>
+              <b>Awọn awin kekere fun awọn agbẹ</b>
+              <small>Kirẹditi ni kiakia fun awọn irugbin, ọlọ ati iṣelọpọ.</small>
+            </div>
+          </div>
+          <div class="point">
+            <div class="dot"></div>
+            <div>
+              <b>Awọn gbigbe owo to ni aabo</b>
+              <small>Awọn gbigbe diaspora rọrun ti o ṣe atilẹyin awọn iṣowo kekere.</small>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD: Solar -->
+      <article class="card" role="article" aria-labelledby="solar-title">
+        <div>
+          <div class="kicker">Agbara • Idagbasoke</div>
+          <h3 id="solar-title" class="title">Awọn Microgrids Oorun — Agbara Igbalode</h3>
+          <p class="desc">Awọn grids oorun agbegbe, to ṣe itọju lati mu agbara wa si awọn ile, awọn ile-iṣẹ imọ-ẹrọ ati ibi ipamọ tutu fun awọn irugbin.</p>
+        </div>
+
+        <div class="points">
+          <div class="point">
+            <div class="dot"></div>
+            <div>
+              <b>Agbara 24/7 fun idagbasoke</b>
+              <small>Ṣe idaniloju awọn ẹrọ, kiosks ati awọn ẹya iṣelọpọ n ṣiṣẹ.</small>
+            </div>
+          </div>
+          <div class="point">
+            <div class="dot"></div>
+            <div>
+              <b>Awọn iṣẹ alawọ ewe agbegbe</b>
+              <small>Awọn olufi sori ẹrọ, awọn onimọ-ẹrọ ina ati awọn oludari grid lati ilu.</small>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD: E-commerce -->
+      <article class="card" role="article" aria-labelledby="market-title">
+        <div>
+          <div class="kicker">Iṣowo • Okeere</div>
+          <h3 id="market-title" class="title">Ọja Asipa — Tita Kọja Ilu</h3>
+          <p class="desc">Iṣowo e-commerce fun epo ọpẹ, awọn ọja ati awọn iṣẹ ọwọ pẹlu itọpa lati jere awọn idiyele gbowolori.</p>
+        </div>
+
+        <div class="points">
+          <div class="point">
+            <div class="dot"></div>
+            <div>
+              <b>Awọn ọja to ni itọpa</b>
+              <small>Awọn aami blockchain ti o ni igbẹkẹle & awọn idiyele giga.</small>
+            </div>
+          </div>
+          <div class="point">
+            <div class="dot"></div>
+            <div>
+              <b>Lati agbegbe si agbaye</b>
+              <small>Awọn olupilẹṣẹ kekere ni iwọle si awọn olura orilẹ-ede & agbaye.</small>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="roadmap" style="margin-top:22px; background:transparent; padding:18px; border-radius:12px;">
+      <div class="card" style="padding:18px;">
+        <div class="kicker">Ilana-Ilẹ • Ọdun 10</div>
+        <h3 class="title">Bẹrẹ Ni Kiakia. Ṣe Iwọn Pẹlu Ọgbọn. Mu Idagbasoke Duro Lae.</h3>
+        <p class="desc">Ọna ti o ni awọn ipele lati yi awọn idanwo pada si awọn eto ilu-gbogbo.</p>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;">
+          <div style="flex:1;min-width:210px;background:var(--glass-2);padding:12px;border-radius:10px;">
+            <strong>Ipele 1 (Ọdun 1–3)</strong>
+            <div style="color:#cdeaf6;margin-top:6px;font-size:13px">
+              Ile-iṣẹ imọ-ẹrọ, ọja, awọn idanwo telemedicine, Wi-Fi agbegbe, ikẹkọ ọdọ 200.
+            </div>
+          </div>
+          <div style="flex:1;min-width:210px;background:var(--glass-2);padding:12px;border-radius:10px;">
+            <strong>Ipele 2 (Ọdun 3–5)</strong>
+            <div style="color:#cdeaf6;margin-top:6px;font-size:13px">
+              Ṣe iwọn imọ-ẹrọ ogbin, e-ẹkọ, awọn iṣẹ fintech, incubator & iṣelọpọ ologbele-adaṣe.
+            </div>
+          </div>
+          <div style="flex:1;min-width:210px;background:var(--glass-2);padding:12px;border-radius:10px;">
+            <strong>Ipele 3 (Ọdun 5–10)</strong>
+            <div style="color:#cdeaf6;margin-top:6px;font-size:13px">
+              Awọn eto idaniloju ilu-gbogbo, imurasilẹ okeere, awọn ajọṣepọ idoko-owo, Asipa bi ilu awoṣe.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:22px; background:transparent; padding:18px; border-radius:12px;">
+      <div class="contact-card" style="padding:18px;">
+        <div class="kicker">Darapọ • Ṣe Iṣọkan</div>
+        <h3 class="title">Jẹ ki a Gbọ Bi O Ṣe Le Ran Wa Lọwọ Lati De Ireti Wa <span class="spark">🤝</span></h3>
+        <p class="desc">Jọwọ fọọmu <a href="https://forms.gle/XZ7KGsu2fiiRWNXn6">nibi</a>.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div>© Ipilẹ Imọ-ẹrọ Asipa — Awọn Àkànsí Eto Idasile</div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -85,6 +85,7 @@
       gap: 12px;
       margin-top: 8px;
       flex-wrap: wrap;
+      align-items: center;
     }
     .btn {
       background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
@@ -102,6 +103,21 @@
     .btn:hover {
       transform: translateY(-4px);
       box-shadow: 0 14px 40px rgba(11,92,255,0.18);
+    }
+
+    /* Language Toggle */
+    .language-toggle {
+      padding: 8px;
+      border-radius: 8px;
+      background: var(--glass);
+      color: #ecfeff;
+      font-size: 14px;
+      border: 1px solid var(--glass);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .language-toggle:hover {
+      background: var(--glass-2);
     }
 
     /* Grid of cards */
@@ -253,51 +269,55 @@
   <div class="orb" aria-hidden="true"></div>
 
   <div class="wrap" role="main">
-    <header class="hero" aria-label="Asipa Tech highlights">
+    <header class="hero" aria-label="Asipa Tech Highlights">
       <div>
         <div class="brand">
           <div class="logo">A</div>
           <div>
-            <h1>Asipa - Growth Initiative</h1>
-            <p class="lead">Smart, sustainable, job-creating solutions for farming, health, education & local businesses.</p>
+            <h1 data-en="Asipa - Growth Initiative" data-yo="Asipa - Idagbasoke Ipilẹ">Asipa - Growth Initiative</h1>
+            <p class="lead" data-en="Smart, sustainable, job-creating solutions for farming, health, education & local businesses." data-yo="Awọn ojutu idaniloju, alagbero, ati idasile iṣẹ fun ogbin, ilera, ẹkọ ati awọn iṣowo agbegbe.">Smart, sustainable, job-creating solutions for farming, health, education & local businesses.</p>
           </div>
         </div>
 
         <div class="cta" style="margin-top:14px;">
-          <a class="btn" href="#highlights">Explore Highlights →</a>
-          <a class="btn" href="#roadmap" style="background:transparent;border:1px solid rgba(255,255,255,0.06);">View Roadmap</a>
-          <a class="btn" href="#contact" style="background:transparent;border:1px solid rgba(255,255,255,0.06);">Get Involved</a>
+          <a class="btn" href="#highlights" data-en="Explore Highlights →" data-yo="Ṣawari Awọn Àkànsí →">Explore Highlights →</a>
+          <a class="btn" href="#roadmap" style="background:transparent;border:1px solid rgba(255,255,255,0.06);" data-en="View Roadmap" data-yo="Wo Ilana-Ilẹ">View Roadmap</a>
+          <a class="btn" href="#contact" style="background:transparent;border:1px solid rgba(255,255,255,0.06);" data-en="Get Involved" data-yo="Darapọ">Get Involved</a>
+          <select class="language-toggle" onchange="toggleLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="yo">Yoruba</option>
+          </select>
         </div>
       </div>
 
       <nav style="text-align:right;">
-        <small style="color:#cfeef9">Prepared by <strong>Yours Sincerely</strong></small>
+        <small style="color:#cfeef9" data-en="Prepared by <strong>Yours Sincerely</strong>" data-yo="Ti a ṣeto nipasẹ <strong>Ọkan Rẹ</strong>">Prepared by <strong>Yours Sincerely</strong></small>
       </nav>
     </header>
 
-    <section id="highlights" class="grid" aria-label="Key Highlights">
+    <section id="highlights" class="grid" aria-label="Key Highlights" data-aria-en="Key Highlights" data-aria-yo="Awọn Àkànsí Pataki">
       <!-- CARD: Agriculture -->
       <article class="card" role="article" aria-labelledby="agri-title">
         <div>
-          <div class="kicker">Agriculture • Palm Oil</div>
-          <h3 id="agri-title" class="title">Precision Farming <span class="spark">⚡</span></h3>
-          <p class="desc">Use drones, soil sensors and AI to boost yields, cut costs and increase income for every farmer.</p>
+          <div class="kicker" data-en="Agriculture • Palm Oil" data-yo="Ogbin • Epo Ọpẹ">Agriculture • Palm Oil</div>
+          <h3 id="agri-title" class="title" data-en="Precision Farming <span class='spark'>⚡</span>" data-yo="Ogbin Idaniloju <span class='spark'>⚡</span>">Precision Farming <span class="spark">⚡</span></h3>
+          <p class="desc" data-en="Use drones, soil sensors and AI to boost yields, cut costs and increase income for every farmer." data-yo="Lo awọn drones, awọn sensọ ilẹ ati AI lati mu ikore pọ si, dinku idiyele ati mu owo-wiwọle pọ si fun agbẹ kọọkan.">Use drones, soil sensors and AI to boost yields, cut costs and increase income for every farmer.</p>
         </div>
 
         <div class="points" aria-hidden="false">
           <div class="point">
             <div class="dot" aria-hidden="true"></div>
             <div>
-              <b>Smart fields, bigger harvests</b>
-              <small>+40% yield with targeted inputs & pest alerts.</small>
+              <b data-en="Smart fields, bigger harvests" data-yo="Awọn aaye idaniloju, ikore nla">Smart fields, bigger harvests</b>
+              <small data-en="+40% yield with targeted inputs & pest alerts." data-yo="+40% ikore pẹlu awọn ipinfunni idaniloju & awọn itaniji kokoro.">+40% yield with targeted inputs & pest alerts.</small>
             </div>
           </div>
 
           <div class="point">
             <div class="dot" aria-hidden="true"></div>
             <div>
-              <b>Direct-to-market sales</b>
-              <small>Farmers sell via a digital marketplace—no middleman squeeze.</small>
+              <b data-en="Direct-to-market sales" data-yo="Tita taara si ọja">Direct-to-market sales</b>
+              <small data-en="Farmers sell via a digital marketplace—no middleman squeeze." data-yo="Awọn agbẹ tita nipasẹ ọja oni-nọmba—ko si agbedemeji.">Farmers sell via a digital marketplace—no middleman squeeze.</small>
             </div>
           </div>
         </div>
@@ -306,24 +326,24 @@
       <!-- CARD: Tech Hub -->
       <article class="card" role="article" aria-labelledby="hub-title">
         <div>
-          <div class="kicker">Youth • Skills</div>
-          <h3 id="hub-title" class="title">Asipa Tech Hub — Train & Thrive</h3>
-          <p class="desc">A hands-on center for coding, solar tech, IoT, and freelancing that turns learners into earners.</p>
+          <div class="kicker" data-en="Youth • Skills" data-yo="Ọdọ • Imọ-ẹrọ">Youth • Skills</div>
+          <h3 id="hub-title" class="title" data-en="Asipa Tech Hub — Train & Thrive" data-yo="Ile-iṣẹ Imọ-ẹrọ Asipa — Ikẹkọ & Idagbasoke">Asipa Tech Hub — Train & Thrive</h3>
+          <p class="desc" data-en="A hands-on center for coding, solar tech, IoT, and freelancing that turns learners into earners." data-yo="Ile-iṣẹ ti o ni itara fun koodu, imọ-ẹrọ oorun, IoT, ati freelancing ti o yi awọn akẹkọ pada si awọn oluwowo.">A hands-on center for coding, solar tech, IoT, and freelancing that turns learners into earners.</p>
         </div>
 
         <div class="points">
           <div class="point">
             <div class="dot"></div>
             <div>
-              <b>Fast-track career labs</b>
-              <small>3–6 month bootcamps: web dev, data, beginner AI.</small>
+              <b data-en="Fast-track career labs" data-yo="Awọn ile-iṣẹ iṣẹ-ṣiṣe ni kiakia">Fast-track career labs</b>
+              <small data-en="3–6 month bootcamps: web dev, data, beginner AI." data-yo="Awọn ikẹkọ 3–6 oṣu: idagbasoke wẹẹbu, data, AI ibẹrẹ.">3–6 month bootcamps: web dev, data, beginner AI.</small>
             </div>
           </div>
           <div class="point">
             <div class="dot"></div>
             <div>
-              <b>Remote work pathways</b>
-              <small>Connect youth to global freelance & remote jobs.</small>
+              <b data-en="Remote work pathways" data-yo="Awọn ọna iṣẹ latọna">Remote work pathways</b>
+              <small data-en="Connect youth to global freelance & remote jobs." data-yo="So awọn ọdọ pọ mọ awọn iṣẹ freelancing & iṣẹ latọna agbaye.">Connect youth to global freelance & remote jobs.</small>
             </div>
           </div>
         </div>
@@ -332,24 +352,24 @@
       <!-- CARD: Telemedicine -->
       <article class="card" role="article" aria-labelledby="health-title">
         <div>
-          <div class="kicker">Health • Access</div>
-          <h3 id="health-title" class="title">Telemedicine Kiosks — Care Anywhere</h3>
-          <p class="desc">Local kiosks with virtual doctors, digital records and AI triage to cut travel and waiting time.</p>
+          <div class="kicker" data-en="Health • Access" data-yo="Ilera • Wiwọle">Health • Access</div>
+          <h3 id="health-title" class="title" data-en="Telemedicine Kiosks — Care Anywhere" data-yo="Awọn Kiosks Telemedicine — Itọju Nibikibi">Telemedicine Kiosks — Care Anywhere</h3>
+          <p class="desc" data-en="Local kiosks with virtual doctors, digital records and AI triage to cut travel and waiting time." data-yo="Awọn kiosks agbegbe pẹlu awọn dokita foju, awọn igbasilẹ oni-nọmba ati AI triage lati dinku akoko irin-ajo ati idaduro.">Local kiosks with virtual doctors, digital records and AI triage to cut travel and waiting time.</p>
         </div>
 
         <div class="points">
           <div class="point">
             <div class="dot"></div>
             <div>
-              <b>Fast consults</b>
-              <small>Remote diagnosis & referrals—hours instead of days.</small>
+              <b data-en="Fast consults" data-yo="Awọn ijiroro ni kiakia">Fast consults</b>
+              <small data-en="Remote diagnosis & referrals—hours instead of days." data-yo="Ayẹwo latọna & awọn itọkasi—awọn wakati dipo awọn ọjọ.">Remote diagnosis & referrals—hours instead of days.</small>
             </div>
           </div>
           <div class="point">
             <div class="dot"></div>
             <div>
-              <b>Local jobs</b>
-              <small>Health-support roles for trained youth operators.</small>
+              <b data-en="Local jobs" data-yo="Awọn iṣẹ agbegbe">Local jobs</b>
+              <small data-en="Health-support roles for trained youth operators." data-yo="Awọn ipa atilẹyin ilera fun awọn oṣiṣẹ ọdọ ti a kọ.">Health-support roles for trained youth operators.</small>
             </div>
           </div>
         </div>
@@ -358,24 +378,24 @@
       <!-- CARD: Fintech -->
       <article class="card" role="article" aria-labelledby="fin-title">
         <div>
-          <div class="kicker">Finance • Trade</div>
-          <h3 id="fin-title" class="title">Micro-Banking & Mobile Pay</h3>
-          <p class="desc">A community digital bank, mobile wallets & POS agents to unlock savings, loans and fast payments.</p>
+          <div class="kicker" data-en="Finance • Trade" data-yo="Owo • Iṣowo">Finance • Trade</div>
+          <h3 id="fin-title" class="title" data-en="Micro-Banking & Mobile Pay" data-yo="Banki Kekere & Sisan Alagbeka">Micro-Banking & Mobile Pay</h3>
+          <p class="desc" data-en="A community digital bank, mobile wallets & POS agents to unlock savings, loans and fast payments." data-yo="Banki oni-nọmba agbegbe, awọn apamọwọ alagbeka & awọn aṣoju POS lati ṣii awọn ifowopamọ, awọn awin ati awọn sisan ni kiakia.">A community digital bank, mobile wallets & POS agents to unlock savings, loans and fast payments.</p>
         </div>
 
         <div class="points">
           <div class="point">
             <div class="dot"></div>
             <div>
-              <b>Microloans for farmers</b>
-              <small>Quick credit for seeds, mills and processing.</small>
+              <b data-en="Microloans for farmers" data-yo="Awọn awin kekere fun awọn agbẹ">Microloans for farmers</b>
+              <small data-en="Quick credit for seeds, mills and processing." data-yo="Kirẹditi ni kiakia fun awọn irugbin, ọlọ ati iṣelọpọ.">Quick credit for seeds, mills and processing.</small>
             </div>
           </div>
           <div class="point">
             <div class="dot"></div>
             <div>
-              <b>Secure remittances</b>
-              <small>Easy diaspora transfers that fund small businesses.</small>
+              <b data-en="Secure remittances" data-yo="Awọn gbigbe owo to ni aabo">Secure remittances</b>
+              <small data-en="Easy diaspora transfers that fund small businesses." data-yo="Awọn gbigbe diaspora rọrun ti o ṣe atilẹyin awọn iṣowo kekere.">Easy diaspora transfers that fund small businesses.</small>
             </div>
           </div>
         </div>
@@ -384,24 +404,24 @@
       <!-- CARD: Solar -->
       <article class="card" role="article" aria-labelledby="solar-title">
         <div>
-          <div class="kicker">Energy • Sustainability</div>
-          <h3 id="solar-title" class="title">Solar Microgrids — Reliable Power</h3>
-          <p class="desc">Local, maintainable solar grids to power homes, tech hubs and cold storage for crops.</p>
+          <div class="kicker" data-en="Energy • Sustainability" data-yo="Agbara • Idagbasoke">Energy • Sustainability</div>
+          <h3 id="solar-title" class="title" data-en="Solar Microgrids — Reliable Power" data-yo="Awọn Microgrids Oorun — Agbara Igbalode">Solar Microgrids — Reliable Power</h3>
+          <p class="desc" data-en="Local, maintainable solar grids to power homes, tech hubs and cold storage for crops." data-yo="Awọn grids oorun agbegbe, to ṣe itọju lati mu agbara wa si awọn ile, awọn ile-iṣẹ imọ-ẹrọ ati ibi ipamọ tutu fun awọn irugbin.">Local, maintainable solar grids to power homes, tech hubs and cold storage for crops.</p>
         </div>
 
         <div class="points">
           <div class="point">
             <div class="dot"></div>
             <div>
-              <b>24/7 power for growth</b>
-              <small>Keep devices, kiosks and processing units running.</small>
+              <b data-en="24/7 power for growth" data-yo="Agbara 24/7 fun idagbasoke">24/7 power for growth</b>
+              <small data-en="Keep devices, kiosks and processing units running." data-yo="Ṣe idaniloju awọn ẹrọ, kiosks ati awọn ẹya iṣelọpọ n ṣiṣẹ.">Keep devices, kiosks and processing units running.</small>
             </div>
           </div>
           <div class="point">
             <div class="dot"></div>
             <div>
-              <b>Local green jobs</b>
-              <small>Installers, electricians and grid managers from the town.</small>
+              <b data-en="Local green jobs" data-yo="Awọn iṣẹ alawọ ewe agbegbe">Local green jobs</b>
+              <small data-en="Installers, electricians and grid managers from the town." data-yo="Awọn olufi sori ẹrọ, awọn onimọ-ẹrọ ina ati awọn oludari grid lati ilu.">Installers, electricians and grid managers from the town.</small>
             </div>
           </div>
         </div>
@@ -410,24 +430,24 @@
       <!-- CARD: E-commerce -->
       <article class="card" role="article" aria-labelledby="market-title">
         <div>
-          <div class="kicker">Commerce • Export</div>
-          <h3 id="market-title" class="title">Asipa Marketplace — Sell Beyond Town</h3>
-          <p class="desc">E-commerce for palm oil, produce and crafts with traceability to earn premium prices.</p>
+          <div class="kicker" data-en="Commerce • Export" data-yo="Iṣowo • Okeere">Commerce • Export</div>
+          <h3 id="market-title" class="title" data-en="Asipa Marketplace — Sell Beyond Town" data-yo="Ọja Asipa — Tita Kọja Ilu">Asipa Marketplace — Sell Beyond Town</h3>
+          <p class="desc" data-en="E-commerce for palm oil, produce and crafts with traceability to earn premium prices." data-yo="Iṣowo e-commerce fun epo ọpẹ, awọn ọja ati awọn iṣẹ ọwọ pẹlu itọpa lati jere awọn idiyele gbowolori.">E-commerce for palm oil, produce and crafts with traceability to earn premium prices.</p>
         </div>
 
         <div class="points">
           <div class="point">
             <div class="dot"></div>
             <div>
-              <b>Traceable products</b>
-              <small>Blockchain tags that win trust & higher prices.</small>
+              <b data-en="Traceable products" data-yo="Awọn ọja to ni itọpa">Traceable products</b>
+              <small data-en="Blockchain tags that win trust & higher prices." data-yo="Awọn aami blockchain ti o ni igbẹkẹle & awọn idiyele giga.">Blockchain tags that win trust & higher prices.</small>
             </div>
           </div>
           <div class="point">
             <div class="dot"></div>
             <div>
-              <b>From local to global</b>
-              <small>Small producers access national & international buyers.</small>
+              <b data-en="From local to global" data-yo="Lati agbegbe si agbaye">From local to global</b>
+              <small data-en="Small producers access national & international buyers." data-yo="Awọn olupilẹṣẹ kekere ni iwọle si awọn olura orilẹ-ede & agbaye.">Small producers access national & international buyers.</small>
             </div>
           </div>
         </div>
@@ -436,28 +456,22 @@
 
     <section id="roadmap" style="margin-top:22px; background:transparent; padding:18px; border-radius:12px;">
       <div class="card" style="padding:18px;">
-        <div class="kicker">Roadmap • 10 Years</div>
-        <h3 class="title">Start Fast. Scale Smart. Sustain Forever.</h3>
-        <p class="desc">A phased approach to turn pilots into town-wide systems.</p>
+        <div class="kicker" data-en="Roadmap • 10 Years" data-yo="Ilana-Ilẹ • Ọdun 10">Roadmap • 10 Years</div>
+        <h3 class="title" data-en="Start Fast. Scale Smart. Sustain Forever." data-yo="Bẹrẹ Ni Kiakia. Ṣe Iwọn Pẹlu Ọgbọn. Mu Idagbasoke Duro Lae.">Start Fast. Scale Smart. Sustain Forever.</h3>
+        <p class="desc" data-en="A phased approach to turn pilots into town-wide systems." data-yo="Ọna ti o ni awọn ipele lati yi awọn idanwo pada si awọn eto ilu-gbogbo.">A phased approach to turn pilots into town-wide systems.</p>
 
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;">
           <div style="flex:1;min-width:210px;background:var(--glass-2);padding:12px;border-radius:10px;">
-            <strong>Phase 1 (1–3 yrs)</strong>
-            <div style="color:#cdeaf6;margin-top:6px;font-size:13px">
-              Tech hub, marketplace, telemedicine pilots, community Wi-Fi, training 200 youth.
-            </div>
+            <strong data-en="Phase 1 (1–3 yrs)" data-yo="Ipele 1 (Ọdun 1–3)">Phase 1 (1–3 yrs)</strong>
+            <div style="color:#cdeaf6;margin-top:6px;font-size:13px" data-en="Tech hub, marketplace, telemedicine pilots, community Wi-Fi, training 200 youth." data-yo="Ile-iṣẹ imọ-ẹrọ, ọja, awọn idanwo telemedicine, Wi-Fi agbegbe, ikẹkọ ọdọ 200.">Tech hub, marketplace, telemedicine pilots, community Wi-Fi, training 200 youth.</div>
           </div>
           <div style="flex:1;min-width:210px;background:var(--glass-2);padding:12px;border-radius:10px;">
-            <strong>Phase 2 (3–5 yrs)</strong>
-            <div style="color:#cdeaf6;margin-top:6px;font-size:13px">
-              Scale agri-tech, e-learning, fintech services, incubator & semi-automated processing.
-            </div>
+            <strong data-en="Phase 2 (3–5 yrs)" data-yo="Ipele 2 (Ọdun 3–5)">Phase 2 (3–5 yrs)</strong>
+            <div style="color:#cdeaf6;margin-top:6px;font-size:13px" data-en="Scale agri-tech, e-learning, fintech services, incubator & semi-automated processing." data-yo="Ṣe iwọn imọ-ẹrọ ogbin, e-ẹkọ, awọn iṣẹ fintech, incubator & iṣelọpọ ologbele-adaṣe.">Scale agri-tech, e-learning, fintech services, incubator & semi-automated processing.</div>
           </div>
           <div style="flex:1;min-width:210px;background:var(--glass-2);padding:12px;border-radius:10px;">
-            <strong>Phase 3 (5–10 yrs)</strong>
-            <div style="color:#cdeaf6;margin-top:6px;font-size:13px">
-              Town-wide smart systems, export readiness, investor partnerships, Asipa as a model town.
-            </div>
+            <strong data-en="Phase 3 (5–10 yrs)" data-yo="Ipele 3 (Ọdun 5–10)">Phase 3 (5–10 yrs)</strong>
+            <div style="color:#cdeaf6;margin-top:6px;font-size:13px" data-en="Town-wide smart systems, export readiness, investor partnerships, Asipa as a model town." data-yo="Awọn eto idaniloju ilu-gbogbo, imurasilẹ okeere, awọn ajọṣepọ idoko-owo, Asipa bi ilu awoṣe.">Town-wide smart systems, export readiness, investor partnerships, Asipa as a model town.</div>
           </div>
         </div>
       </div>
@@ -465,15 +479,33 @@
 
     <section id="contact" style="margin-top:22px; background:transparent; padding:18px; border-radius:12px;">
       <div class="contact-card" style="padding:18px;">
-        <div class="kicker">Get Involved • Collaborate</div>
-        <h3 class="title">Let's Hear How You Can Help Us Achieve Our Dream <span class="spark">🤝</span></h3>
-        <p class="desc">Kindly fill the form <a href="https://forms.gle/XZ7KGsu2fiiRWNXn6">here</a>.</p>
+        <div class="kicker" data-en="Get Involved • Collaborate" data-yo="Darapọ • Ṣe Iṣọkan">Get Involved • Collaborate</div>
+        <h3 class="title" data-en="Let's Hear How You Can Help Us Achieve Our Dream <span class='spark'>🤝</span>" data-yo="Jẹ ki a Gbọ Bi O Ṣe Le Ran Wa Lọwọ Lati De Ireti Wa <span class='spark'>🤝</span>">Let's Hear How You Can Help Us Achieve Our Dream <span class="spark">🤝</span></h3>
+        <p class="desc" data-en="Kindly fill the form <a href='https://forms.gle/XZ7KGsu2fiiRWNXn6'>here</a>." data-yo="Jọwọ fọọmu <a href='https://forms.gle/XZ7KGsu2fiiRWNXn6'>nibi</a>.">Kindly fill the form <a href="https://forms.gle/XZ7KGsu2fiiRWNXn6">here</a>.</p>
       </div>
     </section>
 
     <footer>
-      <div>© Asipa Tech Initiative — Formal Plan Highlights</div>
+      <div data-en="© Asipa Tech Initiative — Formal Plan Highlights" data-yo="© Ipilẹ Imọ-ẹrọ Asipa — Awọn Àkànsí Eto Idasile">© Asipa Tech Initiative — Formal Plan Highlights</div>
     </footer>
   </div>
+
+  <script>
+    function toggleLanguage(lang) {
+      document.querySelectorAll('[data-en][data-yo]').forEach(element => {
+        element.innerHTML = element.getAttribute(`data-${lang}`);
+      });
+      document.querySelectorAll('[data-aria-en][data-aria-yo]').forEach(element => {
+        element.setAttribute('aria-label', element.getAttribute(`data-aria-${lang}`));
+      });
+      document.documentElement.lang = lang;
+      document.title = lang === 'en' ? 'Asipa — Tech for Growth (Highlights)' : 'Asipa — Imọ-ẹrọ fun Idagbasoke (Awọn Àkànsí)';
+    }
+
+    // Set default language to English
+    window.onload = () => {
+      toggleLanguage('en');
+    };
+  </script>
 </body>
 </html>
